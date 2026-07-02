@@ -4,21 +4,16 @@
 > tools when it hits a wall, and hands every code change to a Claude Code sub-agent.
 
 **Kestrel is a personal, self-extending devops and coding companion, built on
-[OpenClaw](https://openclaw.ai).** It runs 1:1, just you and it, with no team and no group chat. It
-reads your repos for context, edits its own behavioral memory as it learns your preferences, and
-never touches repo code itself: every change is delegated to a Claude Code sub-agent. When it hits a
-task it can't do yet, it doesn't refuse, it equips itself or builds the tool, then remembers it for
-next time.
-
-Kestrel is the leaner, personal cousin of [Cosmo](https://github.com/Atrv-Shrn/Cosmo-Openclaw), my
-startup ops agent: same OpenClaw engine and self-extension core, stripped down to a single-user
-devops assistant with none of the startup scaffolding.
+[OpenClaw](https://openclaw.ai).** It reads your repos for context, edits its own behavioral memory
+as it learns your preferences, and never touches repo code itself: every change is delegated to a
+Claude Code sub-agent. When it hits a task it can't do yet, it doesn't refuse, it equips itself or
+builds the tool, then remembers it for next time.
 
 ## How it fits together
 
 ```mermaid
 flowchart LR
-    You["You · 1:1 DM"] <--> GW["OpenClaw Gateway"]
+    You["You"] <--> GW["OpenClaw Gateway"]
     GW <--> Agent["Kestrel<br/>(self-extending agent)"]
     Agent -->|"all code changes"| CC["Claude Code<br/>sub-agent"]
     Agent <--> WS[("workspace/<br/>memory · skills · scripts")]
