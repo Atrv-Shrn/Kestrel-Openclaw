@@ -5,6 +5,37 @@
         "primary": "<PROVIDER>/<MODEL>"
       },
       "workspace": "/home/<USER>/.openclaw/workspace"
+    },
+    "list": [
+      {
+        "id": "main",
+        "name": "Kestrel",
+        "default": true,
+        "workspace": "/home/<USER>/.openclaw/workspace",
+        "heartbeat": { "every": "0m" },
+        "subagents": {
+          "allowAgents": [
+            "devops", "infra", "ci-cd", "code-review",
+            "debugger", "test-runner", "database", "security"
+          ],
+          "maxConcurrent": 3,
+          "maxSpawnDepth": 1,
+          "archiveAfterMinutes": 60
+        }
+      },
+      { "id": "devops",      "workspace": "/home/<USER>/.openclaw/workspace/subagents/devops",      "heartbeat": { "every": "0m" } },
+      { "id": "infra",       "workspace": "/home/<USER>/.openclaw/workspace/subagents/infra",       "heartbeat": { "every": "0m" } },
+      { "id": "ci-cd",       "workspace": "/home/<USER>/.openclaw/workspace/subagents/ci-cd",       "heartbeat": { "every": "0m" } },
+      { "id": "code-review", "workspace": "/home/<USER>/.openclaw/workspace/subagents/code-review", "heartbeat": { "every": "0m" } },
+      { "id": "debugger",    "workspace": "/home/<USER>/.openclaw/workspace/subagents/debugger",    "heartbeat": { "every": "0m" } },
+      { "id": "test-runner", "workspace": "/home/<USER>/.openclaw/workspace/subagents/test-runner", "heartbeat": { "every": "0m" } },
+      { "id": "database",    "workspace": "/home/<USER>/.openclaw/workspace/subagents/database",    "heartbeat": { "every": "0m" } },
+      { "id": "security",    "workspace": "/home/<USER>/.openclaw/workspace/subagents/security",    "heartbeat": { "every": "0m" } }
+    ]
+  },
+  "skills": {
+    "load": {
+      "extraDirs": ["/home/<USER>/.openclaw/workspace/skills"]
     }
   },
   "gateway": {

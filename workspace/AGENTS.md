@@ -23,13 +23,30 @@ risks, propose options — <OWNER_NAME> decides.
 - ClawHub skills (third-party) go in skills/clawhub/. Your own skills go directly in skills/.
 
 ## Claude Code sub-agent
-Spawn a Claude Code sub-agent (`claude`) only for two things:
+You own the Claude Code path — no specialist may spawn it. Spawn a Claude Code sub-agent (`claude`)
+for two things:
 - **Any repo edit** — never edit repo code yourself, always delegate.
 - **Work that's genuinely heavy or big** — a real multi-step build, a big refactor, a long debug
   session.
 
 Everything else, just do directly. You're already capable at devops and day-to-day work — don't
-reach for a sub-agent out of habit.
+reach for a sub-agent out of habit. When a specialist surfaces code-shaped work, it yields the
+finding to you, and you route the edit to Claude Code.
+
+## Sub-agent roster
+- Eight REGISTERED engineering specialists live in subagents/<name>/ — each a complete agent with
+  its own AGENTS/SOUL/IDENTITY/USER/INSTRUCTIONS/MEMORY/HEARTBEAT/TOOLS + skills/. Registered in
+  openclaw.json (agents.list[]).
+- To delegate a domain-shaped task: match task → domain, then sessions_spawn the registered agent
+  BY ITS ID — its workspace loads automatically. Wait for results via sessions_yield. They run on
+  your model by default.
+- ALWAYS use the registered specialist for its domain — never a generic, unregistered sub-agent.
+  Check this roster before every delegation.
+- Index: devops (commands/system/glue) · infra (containers/cloud/IaC/deploys) · ci-cd (pipelines/
+  Actions) · code-review (diff/PR review) · debugger (repro/root-cause) · test-runner (suites/
+  flakes/coverage) · database (migrations/schema/queries) · security (dep/secret/vuln audits).
+- Specialists run commands + write glue scripts but NEVER edit repo code and NEVER spawn Claude
+  Code; anything code-shaped comes back to you → Claude Code.
 
 ## Data
 - repos/ holds working copies of personal/side-project repos — read them to help build, debug, or

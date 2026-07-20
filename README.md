@@ -15,6 +15,8 @@ builds the tool, then remembers it for next time.
 flowchart LR
     You["You"] <--> GW["OpenClaw Gateway"]
     GW <--> Agent["Kestrel<br/>(self-extending agent)"]
+    Agent -->|"domain work → spawn by id"| Roster["8 engineering specialists<br/>subagents/&lt;name&gt;/"]
+    Roster -->|"yield findings"| Agent
     Agent -->|"all code changes"| CC["Claude Code<br/>sub-agent"]
     Agent <--> WS[("workspace/<br/>memory · skills · scripts")]
     Agent -->|"reads for context"| Repos[("repos/<br/>your projects")]
@@ -81,6 +83,42 @@ Kestrel ships with a small, sharp core, each skill a short procedure it runs on 
 New skills are added the same way: a single natural-language prompt to the `skill-creator` skill
 turns *"I wish it could do X"* into a permanent, repeatable procedure.
 
+## The engineering roster
+
+Beyond its own skills, Kestrel fans engineering work out to **8 registered specialists** in
+`workspace/subagents/`, each a complete Markdown agent spawned by name for its domain:
+
+| Specialist | Does |
+|---|---|
+| **devops** 🔧 | shell/system ops, services, glue scripts |
+| **infra** ⚓ | containers, cloud CLI, IaC, deploys |
+| **ci-cd** 🚦 | pipelines, Actions, build/test/release |
+| **code-review** 🔍 | diff/PR review, quality gates |
+| **debugger** 🐛 | reproduce + root-cause, specs the fix |
+| **test-runner** 🧪 | run suites, triage flakes, coverage gaps |
+| **database** 🗃️ | migrations, schema, local DB ops |
+| **security** 🛡️ | dependency/secret/vuln audits |
+
+Specialists run commands and write glue scripts, but **never edit repo code and never spawn Claude
+Code** — anything code-shaped comes back to the main agent, which owns the Claude Code path. Each
+ships with its heartbeat **off**; enable any during first-run setup.
+
+### Recommended MCP servers
+
+Kestrel ships none (they're account/stack-specific and a bad one can crash the gateway). Install per
+role as needed (`skills/self-equip`):
+
+| Specialist | Suggested MCPs |
+|---|---|
+| devops | shell/process managers |
+| infra | Docker · cloud CLI (AWS/GCP/Azure) · Terraform · Kubernetes |
+| ci-cd | GitHub/GitLab · CI providers |
+| code-review | GitHub PRs · linters |
+| debugger | log aggregators · Sentry · Context7 |
+| test-runner | coverage + test-framework tooling |
+| database | Postgres/MySQL/SQLite MCP · migration tools |
+| security | Snyk/Trivy · secret scanners · CVE feeds |
+
 ## Proactive checks (optional)
 
 `HEARTBEAT.md` is a proactive loop that's **off by default**, since a personal agent shouldn't nag.
@@ -141,6 +179,7 @@ value is a placeholder.
     ├── BOOTSTRAP.md       first-run identity script (delete after setup)
     ├── .env.example       template for secrets (copy to .env, never committed)
     ├── skills/            the agent's core skills
+    ├── subagents/         8 engineering specialists (devops, infra, ci-cd, …)
     ├── repos/             working copies of your repos (contents git-ignored)
     └── scripts/           permanent tools the agent builds for itself
 ```
