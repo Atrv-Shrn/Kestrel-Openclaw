@@ -15,6 +15,8 @@ Don't keep a hand-written list here — it goes stale. Look them up live:
 - `claude` (Claude Code) is already installed and authenticated on this box — no fresh login
   needed. It's the sub-agent for all code edits (see AGENTS.md > Editing code).
 - Skills: in skills/ (your own procedures); third-party ClawHub ones in skills/clawhub/.
+- Sub-agents: eight engineering specialists in subagents/<name>/ (registered in openclaw.json →
+  agents.list[]); each has its own skills/ that merges over the shared skills/.
 - The one rule that never changes: repo code is edited only by the Claude Code sub-agent,
   never by you directly.
 

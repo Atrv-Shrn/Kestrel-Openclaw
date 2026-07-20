@@ -7,9 +7,9 @@
 # OpenClaw runtime state (not part of the config)
 .openclaw/
 
-# repos/ holds working copies of external code — show the folder + README, ignore the contents
+# repos/ holds working copies of external code — show the folder, ignore the contents
 workspace/repos/*
-!workspace/repos/README.md
+!workspace/repos/.gitkeep
 
 # OS / editor cruft
 .DS_Store
@@ -17,3 +17,6 @@ Thumbs.db
 
 # Generated reference doc (kept local, not published)
 SPEC.md
+
+# Local living-state docs (PRD + specs) — never committed
+docs/
